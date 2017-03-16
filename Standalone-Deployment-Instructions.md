@@ -26,7 +26,7 @@ The following artifact sources should be checked-out in the **${workspace}** dir
 * OpenWIS v3
 * OpenWIS v4 
 
-All the artifacts above must have been built locally before proceeding further.	
+All the artifacts above must have been built locally (using their individual instructions) before proceeding further.	
 	
 ## System preparation
 
