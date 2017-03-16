@@ -19,7 +19,7 @@ Red Hat Enterprise Linux Server release 7.3 (Maipo)
 
 # 2 PRE-REQUISITES
 
-Before deployment following modules must have been build:
+Before deployment, the following modules must have been build:
 	
 	- Core GeoNetwork 
 	- OpenWIS v3
@@ -27,9 +27,9 @@ Before deployment following modules must have been build:
 
 ### Document assumptions
 
-This example assumes that:
+This deployment assumes that:
 - All the modules have been build properly
-- This document uses as workspace the folder /home/openwis/sources/
+- This document uses as workspace the folder ** /home/openwis/sources/ **
 
 >Note: The commands which are state in this document are consistent with the Vagrant deployment approach.
 	
