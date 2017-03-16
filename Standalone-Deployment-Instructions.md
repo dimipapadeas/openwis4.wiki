@@ -1,5 +1,5 @@
 
-# 1 INTRODUCTION
+# 1 Introduction
 This document states the procedure of deploying OpenWIS® v4 as a standalone application.
 
 ### Dependencies
@@ -17,23 +17,20 @@ OS version :
 Red Hat Enterprise Linux Server release 7.3 (Maipo)
 ```
 
-# 2 PRE-REQUISITES
+# 2 Pre-Requisites
 
-Before deployment, the following modules must have been build:
+Before deployment, the following artifacts must have been build:
 	
 	- Core GeoNetwork 
 	- OpenWIS v3
 	- OpenWIS v4
 
-### Document assumptions
+### Assumptions
 
-This deployment assumes that:
-- All the modules have been build properly
-- This document uses as workspace the folder **/home/openwis/sources/**
+It is assumed that the following directory is used as workspace: 
+**/home/openwis/sources/**
 
-⚠️ If you use different workspace you should replace given regex`/home/openwis/sources/` with your server specified one. 
-
->Note: The commands which are state in this document are consistent with the Vagrant deployment approach.
+⚠️ If a different directory is used as a workspace you should replace given regex`/home/openwis/sources/` with the correct value. 
 	
 ## System preparation
 
@@ -41,7 +38,7 @@ Install and update all necessary packages
 
 
 ### Java version
-	> Note: Currently the OpenWIS build is done with Java8 instead OpenWIS installation needs Java7.
+	> Note: Currently the OpenWIS v4 build is done using Java8 in contrast with OpenWIS v3 build what uses Java7.
 	
 As user
 	
