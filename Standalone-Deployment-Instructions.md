@@ -338,7 +338,10 @@ As user execute:
 
 It must contain the following files:
 
-`data-service-deployed  db-initialised  jboss-configured  management-service-deployed`
+* data-service-deployed  
+* db-initialised  
+* jboss-configured  
+* management-service-deployed
 
 # Access application
 
@@ -346,6 +349,6 @@ Open a browser and enter:
 
 `{Your server hostname }/geonetwork/`
 
-ex like :
+For example :
 
 `http://openwis-test.eurodyn.com/geonetwork/`
