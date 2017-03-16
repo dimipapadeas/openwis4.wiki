@@ -19,18 +19,14 @@ Red Hat Enterprise Linux Server release 7.3 (Maipo)
 
 # 2 Pre-Requisites
 
-Before deployment, the following artifacts must have been build:
-	
-	- Core GeoNetwork 
-	- OpenWIS v3
-	- OpenWIS v4
+### Workspace directory
 
-### Assumptions
+The following artifact sources should be checked-out in the **${workspace}** directory:
+* Core GeoNetwork 
+* OpenWIS v3
+* OpenWIS v4 
 
-It is assumed that the following directory is used as workspace: 
-**/home/openwis/sources/**
-
-⚠️ If a different directory is used as a workspace, replace `/home/openwis/sources/` with the correct value. 
+All the artifacts above must have been built locally before proceeding further.	
 	
 ## System preparation
 
