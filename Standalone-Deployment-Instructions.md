@@ -6,9 +6,9 @@ This document explains the procedure of deploying OpenWIS® v4 as a standalone a
 
 This approach has been tested with the following versions:
 
-- Core GeoNetwork  version 3.2.1
-- OpenWIS version 3.14.8
-- OpenWIS version 4
+- [Core GeoNetwork  version 3.2.1](https://github.com/geonetwork/core-geonetwork/tree/3.2.1)
+- [OpenWIS version 3.14.8](https://github.com/OpenWIS/openwis/tree/release/openwis-3.14.8)
+- [OpenWIS version 4](https://github.com/OpenWIS/openwis4/tree/develop)
 - Build with JDK 1.8.0_121
 - Apache Maven 3: version 3.2.1
 
@@ -164,9 +164,9 @@ After editing, the **puppet.conf** file should look like this:
     parser = future
 
 #openwis pp settings:
-	environmentpath = /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/ 
-	default_manifest = /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/
-	hiera_config =  /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera.yaml
+	environmentpath = ${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/ 
+	default_manifest = ${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/
+	hiera_config =  ${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera.yaml
 
 [master]
         # These are needed when the puppetmaster is run by passenger
@@ -195,7 +195,7 @@ After editing, the **puppet.conf** file should look like this:
 ###  Edit hiera.yaml
  
 
-    vi /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera.yaml
+    vi ${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera.yaml
  
 
 Edit hiera.yaml, set datadir parameter to point at:
@@ -215,7 +215,7 @@ like example:
   - "common"
 
 :yaml:
-  :datadir: '/home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera/'
+  :datadir: '${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera/'
 
 ```
 
@@ -228,7 +228,7 @@ Replace all .ear file paths with the correct ones:
 ex:
 ```
 $ find ~ -name openwis-management-service.ear
-/home/openwis/sources/openwis/openwis-management/openwis-management-service/openwis-management-service-ear/target/openwis-management-service.ear
+${workspace}/openwis/openwis-management/openwis-management-service/openwis-management-service-ear/target/openwis-management-service.ear
 
 ```
 
@@ -241,10 +241,10 @@ After editing, the file **common.yaml** should look like:
 openwis::touch_files_dir: /home/vagrant/touchfiles
 
 # Source artifacts for "local" deployment
-openwis::data_services::source_managementservice_ear: /home/openwis/sources/openwis/openwis-management/openwis-management-service/openwis-management-service-ear/target/openwis-management-service.ear
-openwis::data_services::source_dataservice_ear:     /home/openwis/sources/openwis/openwis-dataservice/openwis-dataservice-server/openwis-dataservice-server-ear/target/openwis-dataservice.ear
-openwis::portal::source_portal_war:            /home/openwis/sources/openwis4/openwis-war/target/geonetwork.war
-openwis::staging_post::source_staging_post_war:    /home/openwis/sources/openwis/openwis-stagingpost/target/stagingPost.war
+openwis::data_services::source_managementservice_ear:$ {workspace}/openwis/openwis-management/openwis-management-service/openwis-management-service-ear/target/openwis-management-service.ear
+openwis::data_services::source_dataservice_ear:     ${workspace}/openwis/openwis-dataservice/openwis-dataservice-server/openwis-dataservice-server-ear/target/openwis-dataservice.ear
+openwis::portal::source_portal_war:            ${workspace}/openwis4/openwis-war/target/geonetwork.war
+openwis::staging_post::source_staging_post_war:    ${workspace}/openwis/openwis-stagingpost/target/stagingPost.war
 
 
 # Source artifacts for "remote" deployment
@@ -269,16 +269,16 @@ openwis::staging_post_server_host_name: openwis-test.eurodyn.com
 
 Create production folder:
 
-    mkdir /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/production
+    mkdir ${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/production
      
  Go to newly created folder production and create and edit file environment.conf :
 
-    cd /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/production/environment.conf
+    cd ${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/production/environment.conf
      >environment.conf
  
 Edit environment.conf, define module path variable:
  
-    modulepath = /home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules
+    modulepath = ${workspace}/openwis4/openwis-deployment/provisioning/puppet/modules
 
 
  
@@ -291,7 +291,7 @@ As user execute:
 
 > Verify that the created folder **stdlib** was placed at the same folder with a folder **openwis**
 ```
-ll /home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules/
+ll ${workspace}/openwis4/openwis-deployment/provisioning/puppet/modules/
 ```
 The output should be something like :
 ``` 
@@ -308,7 +308,7 @@ As root:
   
 First execute vagrant.pp
 ```
-puppet apply /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/vagrant.pp --environment=production --modulepath=/home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules/
+puppet apply ${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/vagrant.pp --environment=production --modulepath=${workspace}/openwis4/openwis-deployment/provisioning/puppet/modules/
  
 ```
 >Notice: this command may executed within few seconds
@@ -317,7 +317,7 @@ puppet apply /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/
 Then execute openwis.pp
 
 ``` 
-puppet apply /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/openwis.pp --environment=production --modulepath=/home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules/
+puppet apply ${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/openwis.pp --environment=production --modulepath=${workspace}/openwis4/openwis-deployment/provisioning/puppet/modules/
 
 ```
 
