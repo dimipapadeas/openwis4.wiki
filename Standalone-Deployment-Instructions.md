@@ -239,7 +239,7 @@ $ find ~ -name openwis-management-service.ear
 Replace all hostname values `ow4dev`  with  your server's hostname.
 
 
-After editing, the file **common.yaml** should be like:
+After editing, the file **common.yaml** should look like:
 ```
 ---
 openwis::touch_files_dir: /home/vagrant/touchfiles
