@@ -1,6 +1,6 @@
 
 # 1 Introduction
-This document states the procedure of deploying OpenWIS® v4 as a standalone application. The installation method was was ported from an existing Vagrant VM installation, so some references of that name still exist.
+This document explains the procedure of deploying OpenWIS® v4 as a standalone application. The installation method was was ported from an existing Vagrant VM installation, so some references of that name still exist.
 
 ### Dependencies
 
