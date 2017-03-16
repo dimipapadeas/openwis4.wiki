@@ -148,7 +148,7 @@ At the section agent add server's Host-name
        server={Your server host-name}
  ```
 
- puppet.conf after edit must look like:
+After editing, the **puppet.conf** file should look like this:
  ```
 [main]
     # The Puppet log directory.
