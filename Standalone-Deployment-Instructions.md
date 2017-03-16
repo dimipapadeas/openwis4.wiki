@@ -29,7 +29,7 @@ Before deployment, the following modules must have been build:
 
 This deployment assumes that:
 - All the modules have been build properly
-- This document uses as workspace the folder ** /home/openwis/sources/ **
+- This document uses as workspace the folder **/home/openwis/sources/**
 
 >Note: The commands which are state in this document are consistent with the Vagrant deployment approach.
 	
@@ -51,16 +51,13 @@ Comment out the  Java8 setting(used at build) and add add Java7 entry:
 	#export JAVA_HOME=/usr/lib/jvm/jre-1.8.0
 	export JAVA_HOME=/usr/lib/jvm/jre-1.7.0
 
-Save and exit.
-And then execute:
+Save, exit and execute:
 	
 	source .bash_profile
   
- Verify 
-	echo $JAVA_HOME
+ Verify :
 
 ```
-[openwis@openwis ~]$ source .bash_profile
 [openwis@openwis ~]$ echo $JAVA_HOME
 /usr/lib/jvm/jre-1.7.0
 
@@ -103,7 +100,7 @@ Add :
 ***
 
 
-**Reboot system**
+**Reboot OS**
 
 ***
 
@@ -206,10 +203,14 @@ At the section agent add server's Host-name
     vi /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera.yaml
  
 
-Edit hiera.yaml to set datadir to point at:
-`/home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera/`
+Edit hiera.yaml, set datadir parameter to point at:
 
-Where file common.yaml is located like example:
+
+`{Your workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera/`
+
+
+Where file common.yaml is located,
+like example:
 ```
 ---
 :backends:
@@ -228,7 +229,7 @@ Where file common.yaml is located like example:
 
 As user:
 
-Replace ear files path with the correct one:
+Replace all ear paths with the correct ones:
 ex:
 ```
 $ find ~ -name openwis-management-service.ear
@@ -236,20 +237,33 @@ $ find ~ -name openwis-management-service.ear
 
 ```
 
-Replace all hostname values ow4dev with the proper your server's hostname
+Replace all hostname values `ow4dev`  with  your server's hostname.
 
 
-common.yaml after editing:
+**common.yaml** after editing must be like:
 ```
+---
+openwis::touch_files_dir: /home/vagrant/touchfiles
 
+# Source artifacts for "local" deployment
 openwis::data_services::source_managementservice_ear: /home/openwis/sources/openwis/openwis-management/openwis-management-service/openwis-management-service-ear/target/openwis-management-service.ear
-
 openwis::data_services::source_dataservice_ear:     /home/openwis/sources/openwis/openwis-dataservice/openwis-dataservice-server/openwis-dataservice-server-ear/target/openwis-dataservice.ear
-openwis::portal::source_portal_war:                  /home/openwis/sources/openwis4/openwis-war/target/geonetwork.war
-openwis::staging_post::source_staging_post_war:     /home/openwis/sources/openwis/openwis-stagingpost/target/stagingPost.war
+openwis::portal::source_portal_war:            /home/openwis/sources/openwis4/openwis-war/target/geonetwork.war
+openwis::staging_post::source_staging_post_war:    /home/openwis/sources/openwis/openwis-stagingpost/target/stagingPost.war
 
 
-# Server host Prod env
+# Source artifacts for "remote" deployment
+#openwis::data_services::source_config_module:         http://repository-openwis-association.forge.cloudbees.com/openwis/3.14.5/openwis-dataservice-config-module.zip
+#openwis::data_services::source_managementservice_ear: http://repository-openwis-association.forge.cloudbees.com/openwis/3.14.5/openwis-management-service.ear
+
+#openwis::data_services::source_dataservice_ear:       http://repository-openwis-association.forge.cloudbees.com/openwis/3.14.5/openwis-dataservice.ear
+#openwis::portal::source_portal_war: https://sourceforge.net/projects/geonetwork/files/GeoNetwork_opensource/v3.0.4/geonetwork.war/download
+#openwis::staging_post::source_staging_post_war:       http://repository-openwis-association.forge.cloudbees.com/openwis/3.14.5/stagingPost.war
+
+# PostgreSQL JDBC driver
+openwis::data_services::source_jdbc_driver_jar: http://repository-openwis-association.forge.cloudbees.com/private/binaries/postgresql-9.2-1004.jdbc41.jar
+
+# Server host names
 openwis::db_server_host_name:           openwis-test.eurodyn.com
 openwis::data_server_host_name:         openwis-test.eurodyn.com
 openwis::portal_server_host_name:       openwis-test.eurodyn.com
@@ -269,16 +283,18 @@ Create production folder:
  
 Edit environment.conf, define module path variable:
  
-   modulepath = /home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules
+    modulepath = /home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules
+
 
  
-Install puppet stdlib
+### Install puppet stdlib
+
 As user execute:
 
 	puppet module install puppetlabs-stdlib --version 4.15.0
 
 
-> Verify created folder..must be the same folder with openwis
+> Verify that the created folder **stdlib** was placed at the same folder with a folder **openwis**
 ```
 ll /home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules/
 ```
@@ -293,20 +309,24 @@ drwxr-xr-x 7 openwis openwis 4096 Jan 20 15:14 stdlib
  
 ## Execute puppet 
 
-as root:
+As root:
   
+First execute vagrant.pp
 ```
 puppet apply /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/vagrant.pp --environment=production --modulepath=/home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules/
  
 ```
 >Notice: this command may executed within few seconds
  
+
+Then execute openwis.pp
+
 ``` 
 puppet apply /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/openwis.pp --environment=production --modulepath=/home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules/
 
 ```
 
->Notice: this command may executed within few minutes. If it fails please look at the outputted error details
+>Notice: This command may executed within few minutes. If it fails please look at the outputted error details
 
  
 ***
