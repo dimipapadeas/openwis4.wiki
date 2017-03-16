@@ -133,9 +133,9 @@ Where at section main:
  Define following global variables (with absolute path):
 
  ```
-    environmentpath = {Your wokrspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/ 
-    default_manifest = {Your wokrspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/
-    hiera_config =  {Your wokrspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera.yaml
+    environmentpath = ${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/ 
+    default_manifest = ${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/
+    hiera_config = ${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera.yaml
  ```
 
 At the section agent add server's Host-name
@@ -201,7 +201,7 @@ After editing, the **puppet.conf** file should look like this:
 Edit hiera.yaml, set datadir parameter to point at:
 
 
-`{Your workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera/`
+`${workspace}/openwis4/openwis-deployment/vagrant-allinone/provisioning/hiera/`
 
 
 Where file common.yaml is located,
