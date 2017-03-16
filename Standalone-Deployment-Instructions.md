@@ -31,6 +31,8 @@ This deployment assumes that:
 - All the modules have been build properly
 - This document uses as workspace the folder **/home/openwis/sources/**
 
+⚠️ If you use different workspace you should replace given regex`/home/openwis/sources/` with your server specified one. 
+
 >Note: The commands which are state in this document are consistent with the Vagrant deployment approach.
 	
 ## System preparation
