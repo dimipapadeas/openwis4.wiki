@@ -1,6 +1,6 @@
 
 # 1 Introduction
-This document states the procedure of deploying OpenWIS® v4 as a standalone application.
+This document states the procedure of deploying OpenWIS® v4 as a standalone application. The installation method was was ported from an existing Vagrant VM installation, so some references of that name still exist.
 
 ### Dependencies
 
@@ -30,7 +30,7 @@ Before deployment, the following artifacts must have been build:
 It is assumed that the following directory is used as workspace: 
 **/home/openwis/sources/**
 
-⚠️ If a different directory is used as a workspace you should replace given regex`/home/openwis/sources/` with the correct value. 
+⚠️ If a different directory is used as a workspace, replace `/home/openwis/sources/` with the correct value. 
 	
 ## System preparation
 
@@ -38,7 +38,7 @@ Install and update all necessary packages
 
 
 ### Java version
-	> Note: Currently the OpenWIS v4 build is done using Java8 in contrast with OpenWIS v3 build what uses Java7.
+	> Note: Currently the OpenWIS v4 build is done using Java8 in contrast with OpenWIS v3 build that uses Java7.
 	
 As user
 	
