@@ -228,7 +228,7 @@ like example:
 
 As user:
 
-Replace all ear paths with the correct ones:
+Replace all .ear file paths with the correct ones:
 ex:
 ```
 $ find ~ -name openwis-management-service.ear
@@ -239,7 +239,7 @@ $ find ~ -name openwis-management-service.ear
 Replace all hostname values `ow4dev`  with  your server's hostname.
 
 
-**common.yaml** after editing must be like:
+After editing, the file **common.yaml** should be like:
 ```
 ---
 openwis::touch_files_dir: /home/vagrant/touchfiles
