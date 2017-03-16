@@ -2,14 +2,9 @@
 # 1 INTRODUCTION
 This document states the procedure of deploying OpenWIS® v4 as a standalone application.
 
-1.1 DOCUMENT STRUCTURE
-1.2 DEPENDENCIES
-1.3 INSTALLATION PROCESS
-1.4 MAINTENANCE PROCESS
-
 ### Dependencies
 
-The example has been tested with the following versions:
+This approach has been tested with the following versions:
 
 - Core GeoNetwork  version 3.2.1
 - OpenWIS version 3.14.8
@@ -18,7 +13,9 @@ The example has been tested with the following versions:
 - Apache Maven 3: version 3.2.1
 
 OS version :
+```
 Red Hat Enterprise Linux Server release 7.3 (Maipo)
+```
 
 # 2 PRE-REQUISITES
 
@@ -41,8 +38,7 @@ This example assumes that:
 Install and update all necessary packages
 
 
-// reset  java
-	Java version
+### Java version
 	> Note: Currently the OpenWIS build is done with Java8 instead OpenWIS installation needs Java7.
 	
 As user
@@ -69,24 +65,24 @@ And then execute:
 /usr/lib/jvm/jre-1.7.0
 
 ```	
+
 ## Required packages installation
 
 As root :
 
-Install epel package
+Install epel package:
 
 	rpm -ivh  https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 
-install ruby
+Install Ruby:
 
 	sudo yum install ruby
 
-install puppet
+Install Puppet:
 
 	rpm -ivh http://yum.puppetlabs.com/puppetlabs-release-el-7.noarch.rpm
 
-
-update 
+Update OS
 
 	yum -y update
 
@@ -97,9 +93,8 @@ Create necessary folder
 Edit limits.conf
 	
 	vi /etc/security/limits.conf
- 
- 
- add :
+  
+Add :
  
 *                soft    stack           unlimited
 *                hard    stack           unlimited
@@ -107,8 +102,8 @@ Edit limits.conf
 
 ***
 
-**Reboot system**
 
+**Reboot system**
 
 ***
 
@@ -231,7 +226,7 @@ Where file common.yaml is located like example:
 
 ###  Edit common.yaml
 
-As user
+As user:
 
 Replace ear files path with the correct one:
 ex:
@@ -283,29 +278,40 @@ As user execute:
 	puppet module install puppetlabs-stdlib --version 4.15.0
 
 
-//verify created folder..must be the same folder with openwis
+> Verify created folder..must be the same folder with openwis
+```
 ll /home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules/
+```
+The output should be something like :
+``` 
+drwxrwxr-x 5 openwis openwis   50 Mar 15 12:57 openwis
+drwxr-xr-x 7 openwis openwis 4096 Jan 20 15:14 stdlib
+```
+
+# 3 Deploy
+
  
- 
-## execute puppet 
+## Execute puppet 
 
 as root:
   
-
- puppet apply /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/vagrant.pp --environment=production --modulepath=/home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules/
+```
+puppet apply /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/vagrant.pp --environment=production --modulepath=/home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules/
  
+```
 >Notice: this command may executed within few seconds
  
- 
+``` 
 puppet apply /home/openwis/sources/openwis4/openwis-deployment/vagrant-allinone/provisioning/manifests/openwis.pp --environment=production --modulepath=/home/openwis/sources/openwis4/openwis-deployment/provisioning/puppet/modules/
+
+```
 
 >Notice: this command may executed within few minutes. If it fails please look at the outputted error details
 
  
-######################################################################################################
+***
 
-
-#Verify deployment
+# Verify deployment
 
 As user execute:
 
@@ -315,6 +321,8 @@ It must contain the following files:
 
 `data-service-deployed  db-initialised  jboss-configured  management-service-deployed`
 
+# Access application
+
 Open a browser and enter:
 
 `{Your server hostname }/geonetwork/`
@@ -322,5 +330,3 @@ Open a browser and enter:
 ex like :
 
 `http://openwis-test.eurodyn.com/geonetwork/`
-
-
